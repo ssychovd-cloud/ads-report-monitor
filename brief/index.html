@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бриф на рекламний відеоролик</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FFFAFB;--bg-tint:#F9E4E6;--ink:#343434;--ink-soft:#5A5A5A;--red:#E0313B;--red-soft:#F07C80;--line:#E8D5D7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Montserrat','Open Sans',Arial,sans-serif;font-weight:400;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.blob{position:fixed;width:min(70vw,620px);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle,var(--red) 0%,var(--red-soft) 35%,rgba(240,124,128,0) 70%);
+  filter:blur(50px);opacity:.55;pointer-events:none;z-index:0}
+.blob.tl{top:-28vw;left:-24vw}.blob.br{bottom:-32vw;right:-26vw}
+@media(min-width:900px){.blob.tl{top:-260px;left:-220px}.blob.br{bottom:-300px;right:-240px}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:56px 22px 120px}
+.cover{text-align:center;margin-bottom:48px}
+h1{font-weight:900;font-size:clamp(30px,6.4vw,52px);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;margin:0 0 20px}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:.4em 1.4em;font-size:14px;font-weight:600}
+.lead{max-width:560px;margin:22px auto 0;color:var(--ink-soft);font-size:15px}
+.req{color:var(--red);font-weight:800}
+.progress{position:sticky;top:0;z-index:5;background:rgba(255,250,251,.88);backdrop-filter:blur(8px);padding:10px 0 12px;margin:0 -22px 8px;padding-left:22px;padding-right:22px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.progress small{display:block;margin-top:6px;font-size:12px;color:var(--ink-soft);font-weight:600}
+section{position:relative;padding:34px 0 10px;border-top:1px solid var(--line)}
+.num{position:absolute;top:14px;right:0;font-weight:800;font-size:72px;line-height:1;color:var(--bg-tint);z-index:-1;user-select:none}
+h2{font-weight:900;font-size:clamp(22px,4.2vw,30px);line-height:1.1;margin:0 0 6px}
+.hint{color:var(--ink-soft);font-size:13.5px;margin:0 0 22px}
+.field{margin:0 0 24px}
+label.q{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:14.5px;text-transform:uppercase;letter-spacing:.01em;margin-bottom:4px}
+label.q .marker{flex:0 0 auto;width:11px;height:11px;background:var(--red);border-radius:2px;margin-top:5px}
+.sub{font-size:13px;color:var(--ink-soft);margin:0 0 10px 21px}
+input[type=text],input[type=url],textarea{width:100%;font:inherit;font-size:15px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;outline:none;transition:border-color .2s}
+textarea{min-height:92px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--ink)}
+.field.bad input,.field.bad textarea,.field.bad .chips{border-color:var(--red)}
+.field.bad .err{display:block}
+.example{font-size:12.5px;color:var(--ink-soft);font-style:italic;margin:-4px 0 10px 21px;padding-left:10px;border-left:2px solid var(--red-soft)}
+.reveal{display:none}.reveal.on{display:block}
+.err{display:none;color:var(--red);font-size:12.5px;font-weight:600;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:1.5px solid transparent;border-radius:16px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:.45em 1.1em;font-size:14px;font-weight:600;transition:all .15s;background:transparent}
+.chips input:checked+span{background:var(--ink);color:var(--bg)}
+.chips input:focus-visible+span{outline:2px solid var(--red);outline-offset:2px}
+.actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+button{font:inherit;font-weight:800;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;border-radius:999px;padding:16px 34px;font-size:15px;border:1.5px solid var(--ink)}
+.primary{background:var(--red);border-color:var(--red);color:#fff}
+.primary:hover{filter:brightness(.95)}
+.primary[disabled]{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--ink);font-size:13px;padding:12px 22px}
+.note{font-size:12.5px;color:var(--ink-soft);margin-top:14px}
+.done{display:none;text-align:center;padding:80px 0}
+.done h2{font-size:clamp(28px,6vw,44px);text-transform:uppercase;margin-bottom:16px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1E1E1E;color:#fff;font-size:13px;font-weight:600;border-radius:10px;padding:10px 16px;opacity:0;transition:opacity .25s;z-index:10;pointer-events:none}
+.toast.on{opacity:1}
+.brand-tag{position:fixed;right:16px;bottom:16px;background:#1E1E1E;color:#fff;font-size:11px;font-weight:600;border-radius:8px;padding:4px 10px;z-index:4}
+</style>
+</head>
+<body>
+<div class="blob tl"></div><div class="blob br"></div>
+
+<main class="wrap">
+  <header class="cover">
+    <h1>Бриф на серію<br>рекламних роликів</h1>
+    <span class="pill" id="clientPill">3–5 роликів · Instagram · Facebook</span>
+    <p class="lead">Питання з <span class="req">★</span> обовʼязкові — без них ролики не зробимо.</p>
+  </header>
+
+  <div class="progress"><div class="bar"><i id="bar"></i></div><small id="progressText">Заповнено 0%</small></div>
+
+  <form id="brief" novalidate>
+
+  <section>
+    <div class="num">01</div>
+    <h2>Компанія</h2>
+    <p class="hint">Назва та посилання, щоб ми бачили, як бренд виглядає зараз.</p>
+    <div class="field" data-req><label class="q" for="brand"><i class="marker"></i>Назва бренду / компанії <span class="req">★</span></label>
+      <input type="text" id="brand" name="brand" data-label="Бренд"><div class="err">Вкажіть назву</div></div>
+    <div class="field" data-req><label class="q" for="site"><i class="marker"></i>Сайт продукту <span class="req">★</span></label>
+      <p class="sub">Сторінка саме того продукту чи послуги, яку рекламуємо.</p>
+      <input type="text" id="site" name="site" data-label="Сайт продукту" placeholder="https://"><div class="err">Потрібне посилання на сайт</div></div>
+    <div class="field"><label class="q" for="insta"><i class="marker"></i>Instagram</label>
+      <input type="text" id="insta" name="insta" data-label="Instagram" placeholder="@account або посилання"></div>
+  </section>
+
+  <section>
+    <div class="num">02</div>
+    <h2>Продукт і пропозиція</h2>
+    <p class="hint">Те, що людина отримає і чому має купити саме зараз.</p>
+    <div class="field" data-req><label class="q" for="product"><i class="marker"></i>Що рекламуємо? <span class="req">★</span></label>
+      <p class="sub">Продукт, послуга, курс, набір — і що конкретно входить.</p>
+      <textarea id="product" name="product" data-label="Що рекламуємо"></textarea><div class="err">Опишіть продукт</div></div>
+    <div class="field" data-req><label class="q" for="offer"><i class="marker"></i>Ваша пропозиція (оффер) <span class="req">★</span></label>
+      <p class="sub">Що саме отримує людина, якщо звернеться зараз: ціна, знижка, бонус, щось безкоштовно.</p>
+      <p class="example">Приклад: «Перше заняття безкоштовно», «−20% на перше замовлення», «Курс 4 900 грн замість 7 900 + бонусний урок».</p>
+      <textarea id="offer" name="offer" data-label="Оферта"></textarea><div class="err">Без оферти ролик не продасть</div></div>
+    <div class="field" data-req data-group="uspKnow"><label class="q"><i class="marker"></i>Чому обирають вас, а не інших? <span class="req">★</span></label>
+      <p class="sub">Причини, які клієнти реально називають. Гарантія теж може бути причиною.</p>
+      <div class="chips" data-label="Чому обирають — знаєте?" data-toggle="uspBox" data-on="Знаю">
+        <label><input type="radio" name="uspKnow" value="Знаю"><span>Знаю</span></label>
+        <label><input type="radio" name="uspKnow" value="Не знаю"><span>Не знаю</span></label>
+      </div><div class="err">Оберіть варіант</div></div>
+    <div class="field reveal" id="uspBox"><label class="q" for="usp"><i class="marker"></i>Назвіть 1–3 причини</label>
+      <p class="example">Приклад: «доставка за 40 хвилин», «тренер — чемпіон України», «повернемо гроші, якщо не сподобається».</p>
+      <textarea id="usp" name="usp" data-label="Чому обирають вас"></textarea></div>
+    <div class="field" data-group="hasDeadline"><label class="q"><i class="marker"></i>Чи є дедлайн або обмеження?</label>
+      <p class="sub">До якої дати діє пропозиція, скільки місць чи одиниць.</p>
+      <div class="chips" data-label="Дедлайн є?" data-toggle="deadlineBox">
+        <label><input type="radio" name="hasDeadline" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="hasDeadline" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="deadlineBox"><label class="q" for="deadline"><i class="marker"></i>Який саме?</label>
+      <p class="example">Приклад: «до 31 грудня», «лише 15 місць у групі».</p>
+      <input type="text" id="deadline" name="deadline" data-label="Дедлайн / обмеження"></div>
+  </section>
+
+  <section>
+    <div class="num">03</div>
+    <h2>Ваш клієнт</h2>
+    <p class="hint">Найважливіший блок: з цих слів ми пишемо перші 3 секунди роликів.</p>
+    <div class="field" data-req><label class="q" for="who"><i class="marker"></i>Хто ваш клієнт і з чим він приходить? <span class="req">★</span></label>
+      <p class="sub">Його словами — як пише в Директ чи каже на консультації.</p>
+      <p class="example">Приклад: «Мама двох дітей, 30–40, Київ. Пише: “Не встигаю готувати, а замовляти щодня дорого”».</p>
+      <textarea id="who" name="who" data-label="Клієнт і його запит"></textarea><div class="err">Опишіть клієнта</div></div>
+    <div class="field" data-req><label class="q" for="objections"><i class="marker"></i>Що зупиняє його від покупки? <span class="req">★</span></label>
+      <p class="example">Приклад: «дорого», «не встигну», «а якщо не вийде», «вже пробував, не допомогло».</p>
+      <textarea id="objections" name="objections" data-label="Що зупиняє"></textarea><div class="err">Хоча б одна причина</div></div>
+    <div class="field"><label class="q" for="result"><i class="marker"></i>Що змінюється для клієнта після вас?</label>
+      <p class="example">Приклад: «звільняє 2 години на день», «перші продажі за місяць», «нарешті спить усю ніч».</p>
+      <textarea id="result" name="result" data-label="Результат клієнта"></textarea></div>
+  </section>
+
+  <section>
+    <div class="num">04</div>
+    <h2>Докази</h2>
+    <p class="hint">Те, що змушує повірити. Файли — посиланням на Google Drive, Telegram або Instagram.</p>
+    <div class="field" data-group="hasReviews"><label class="q"><i class="marker"></i>Чи є відгуки, які можна показати в рекламі?</label>
+      <p class="sub">Відеовідгуки, скріни переписок, оцінки на Google Maps.</p>
+      <div class="chips" data-label="Відгуки є?" data-toggle="reviewsLink">
+        <label><input type="radio" name="hasReviews" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="hasReviews" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="reviewsLink"><label class="q" for="reviews"><i class="marker"></i>Посилання на відгуки</label>
+      <input type="text" id="reviews" name="reviews" data-label="Відгуки (посилання)" placeholder="https://drive.google.com/…"></div>
+    <div class="field" data-group="hasCases"><label class="q"><i class="marker"></i>Чи є кейси або результати в цифрах?</label>
+      <p class="sub">«До / після», кількість клієнтів, результати учнів, відомі клієнти, нагороди.</p>
+      <div class="chips" data-label="Кейси є?" data-toggle="casesLink">
+        <label><input type="radio" name="hasCases" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="hasCases" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="casesLink"><label class="q" for="cases"><i class="marker"></i>Посилання на кейси + головні цифри</label>
+      <textarea id="cases" name="cases" data-label="Кейси (посилання, цифри)" placeholder="https://… · 1200 клієнтів, 8 років на ринку"></textarea></div>
+  </section>
+
+  <section>
+    <div class="num">05</div>
+    <h2>Хто в кадрі</h2>
+    <p class="hint">Від цього залежить формат: говоряча голова, голос за кадром чи тільки продукт.</p>
+    <div class="field" data-req data-group="face"><label class="q"><i class="marker"></i>Хто може зʼявитися в ролику? <span class="req">★</span></label>
+      <div class="chips" data-label="Хто в кадрі">
+        <label><input type="checkbox" name="face" value="Власник / експерт"><span>Власник / експерт</span></label>
+        <label><input type="checkbox" name="face" value="Команда"><span>Команда</span></label>
+        <label><input type="checkbox" name="face" value="Клієнти"><span>Клієнти</span></label>
+        <label><input type="checkbox" name="face" value="Блогер / амбасадор"><span>Блогер / амбасадор</span></label>
+        <label><input type="checkbox" name="face" value="Ніхто, тільки продукт"><span>Ніхто, тільки продукт</span></label>
+      </div><div class="err">Оберіть хоча б один варіант</div></div>
+    <div class="field" data-req data-group="shooter"><label class="q"><i class="marker"></i>Хто знімає? <span class="req">★</span></label>
+      <p class="sub">Від цього залежить складність кадрів у сценарії.</p>
+      <div class="chips" data-label="Хто знімає">
+        <label><input type="radio" name="shooter" value="Самі на телефон"><span>Самі на телефон</span></label>
+        <label><input type="radio" name="shooter" value="Є свій оператор"><span>Є свій оператор</span></label>
+        <label><input type="radio" name="shooter" value="Потрібен оператор"><span>Потрібен оператор</span></label>
+      </div><div class="err">Оберіть варіант</div></div>
+    <div class="field" data-req data-group="faces"><label class="q"><i class="marker"></i>Чи можна показувати в рекламі обличчя клієнтів і співробітників? <span class="req">★</span></label>
+      <div class="chips" data-label="Дозвіл на обличчя">
+        <label><input type="radio" name="faces" value="Так"><span>Так</span></label>
+        <label><input type="radio" name="faces" value="Ні"><span>Ні</span></label>
+        <label><input type="radio" name="faces" value="Можливо, треба уточнити"><span>Можливо</span></label>
+      </div><div class="err">Оберіть варіант</div></div>
+    <div class="field" data-group="hasMaterials"><label class="q"><i class="marker"></i>Чи є сирі відео без обробки?</label>
+      <p class="sub">Зйомки процесу, продукту, команди — оцінимо, що можна використати.</p>
+      <div class="chips" data-label="Сирі відео є?" data-toggle="materialsBox">
+        <label><input type="radio" name="hasMaterials" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="hasMaterials" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="materialsBox"><label class="q" for="materials"><i class="marker"></i>Посилання на папку</label>
+      <input type="text" id="materials" name="materials" data-label="Сирі відео" placeholder="https://drive.google.com/…"></div>
+  </section>
+
+  <section>
+    <div class="num">06</div>
+    <h2>Тон і межі</h2>
+    <p class="hint">Як бренд звучить і про що не можна говорити.</p>
+    <div class="field" data-group="tone"><label class="q"><i class="marker"></i>Як звучить ваш бренд?</label>
+      <div class="chips" data-label="Тон">
+        <label><input type="checkbox" name="tone" value="Експертний"><span>Експертний</span></label>
+        <label><input type="checkbox" name="tone" value="Дружній"><span>Дружній</span></label>
+        <label><input type="checkbox" name="tone" value="З гумором"><span>З гумором</span></label>
+        <label><input type="checkbox" name="tone" value="Преміальний"><span>Преміальний</span></label>
+        <label><input type="checkbox" name="tone" value="Сміливий / провокаційний"><span>Сміливий / провокаційний</span></label>
+        <label><input type="checkbox" name="tone" value="Теплий / турботливий"><span>Теплий / турботливий</span></label>
+      </div></div>
+    <div class="field" data-group="has_phrases"><label class="q"><i class="marker"></i>Ваші фрази та слова</label>
+      <p class="sub">Як звертаєтесь до клієнтів, улюблені вирази, слоган.</p>
+      <div class="chips" data-label="Фрази бренду є?" data-toggle="phrasesBox">
+        <label><input type="radio" name="has_phrases" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="has_phrases" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="phrasesBox"><label class="q" for="phrases"><i class="marker"></i>Які саме?</label>
+      <p class="example">Приклад: «на ти», слоган «Смак, що повертає додому».</p>
+      <textarea id="phrases" name="phrases" data-label="Фрази бренду"></textarea></div>
+    <div class="field" data-req data-group="has_taboo"><label class="q"><i class="marker"></i>Чи є те, чого не можна казати чи показувати? <span class="req">★</span></label>
+      <p class="sub">Слова, обіцянки, конкуренти, люди чи місця.</p>
+      <div class="chips" data-label="Обмеження є?" data-toggle="tabooBox">
+        <label><input type="radio" name="has_taboo" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="has_taboo" value="Немає"><span>Немає</span></label>
+      </div><div class="err">Оберіть варіант</div></div>
+    <div class="field reveal" id="tabooBox"><label class="q" for="taboo"><i class="marker"></i>Що саме не можна?</label>
+      <p class="example">Приклад: «не обіцяти результат за 7 днів», «не показувати кухню».</p>
+      <textarea id="taboo" name="taboo" data-label="Чого не можна"></textarea></div>
+    <div class="field" data-group="has_refs"><label class="q"><i class="marker"></i>Чи є ролики, які вам подобаються?</label>
+      <p class="sub">Ваші чи чужі.</p>
+      <div class="chips" data-label="Референси є?" data-toggle="refsBox">
+        <label><input type="radio" name="has_refs" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="has_refs" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="refsBox"><label class="q" for="refs"><i class="marker"></i>Посилання і чим подобаються</label>
+      <textarea id="refs" name="refs" data-label="Референси"></textarea></div>
+    <div class="field" data-group="has_brandkit"><label class="q"><i class="marker"></i>Чи є логотип, кольори, шрифти?</label>
+      <p class="sub">Ролики не обовʼязково робимо строго у вашому стилі — візьмемо кольори й логотип як основу.</p>
+      <div class="chips" data-label="Брендбук є?" data-toggle="brandkitBox">
+        <label><input type="radio" name="has_brandkit" value="Є"><span>Є</span></label>
+        <label><input type="radio" name="has_brandkit" value="Немає"><span>Немає</span></label>
+      </div></div>
+    <div class="field reveal" id="brandkitBox"><label class="q" for="brandkit"><i class="marker"></i>Посилання на папку або брендбук</label>
+      <input type="text" id="brandkit" name="brandkit" data-label="Брендбук" placeholder="https://drive.google.com/…"></div>
+  </section>
+
+  <div class="actions">
+    <button type="submit" class="primary" id="submitBtn">Надіслати бриф</button>
+    <button type="button" class="ghost" id="copyBtn">Скопіювати відповіді</button>
+  </div>
+  <p class="note">Якщо щось не надсилається — натисніть «Скопіювати відповіді» і перешліть текст у Telegram.</p>
+  </form>
+
+  <div class="done" id="done">
+    <h2>Дякуємо!</h2>
+    <span class="pill">Бриф отримано</span>
+    <p class="lead">Протягом 1–2 робочих днів надішлемо сценарії роликів з варіантами хуків і рекомендаціями до зйомки.</p>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<div class="brand-tag">Daniil Sychov · Meta Ads</div>
+
+<script>
+// ===== НАЛАШТУВАННЯ =====
+// Вставте URL веб-застосунку Google Apps Script (Deploy → Web app → URL, закінчується на /exec)
+const ENDPOINT = "";
+// =========================
+
+const form = document.getElementById("brief");
+const params = new URLSearchParams(location.search);
+const clientTag = (params.get("c") || "").slice(0, 60);
+if (clientTag) document.getElementById("clientPill").textContent = clientTag + " · Instagram · Facebook";
+const DRAFT_KEY = "videoBriefDraft:" + clientTag;
+
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2600);}
+
+function collect(){
+  const answers=[];
+  form.querySelectorAll(".field").forEach(f=>{
+    const group=f.dataset.group;
+    if(group){
+      const label=f.querySelector(".chips").dataset.label;
+      const vals=[...f.querySelectorAll("input:checked")].map(i=>i.value);
+      answers.push({key:group,label,value:vals.join(", ")});
+    }else{
+      if(f.classList.contains("reveal")&&!f.classList.contains("on"))return;
+      const el=f.querySelector("input,textarea");
+      answers.push({key:el.name,label:el.dataset.label,value:el.value.trim()});
+    }
+  });
+  return answers;
+}
+
+function saveDraft(){
+  const data={};collect().forEach(a=>data[a.key]=a.value);
+  try{localStorage.setItem(DRAFT_KEY,JSON.stringify(data));}catch(e){}
+}
+function loadDraft(){
+  let data=null;try{data=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");}catch(e){}
+  if(!data)return;
+  Object.entries(data).forEach(([k,v])=>{
+    const group=form.querySelectorAll('input[name="'+k+'"][type=checkbox],input[name="'+k+'"][type=radio]');
+    if(group.length){const set=new Set(String(v).split(", "));group.forEach(i=>i.checked=set.has(i.value));}
+    else{const el=form.elements[k];if(el)el.value=v;}
+  });
+}
+
+function progress(){
+  const req=[...form.querySelectorAll(".field[data-req]")];
+  const filled=req.filter(isFilled).length;
+  const pct=Math.round(filled/req.length*100);
+  document.getElementById("bar").style.width=pct+"%";
+  document.getElementById("progressText").textContent="Обовʼязкові питання: "+filled+" з "+req.length;
+}
+function isFilled(f){
+  if(f.dataset.group)return f.querySelectorAll("input:checked").length>0;
+  return f.querySelector("input,textarea").value.trim().length>0;
+}
+
+function asText(){
+  return "БРИФ НА РЕКЛАМНИЙ РОЛИК"+(clientTag?" — "+clientTag:"")+"\n\n"+
+    collect().filter(a=>a.value).map(a=>a.label.toUpperCase()+":\n"+a.value).join("\n\n");
+}
+
+function toggles(){
+  form.querySelectorAll(".chips[data-toggle]").forEach(c=>{
+    const v=(c.querySelector("input:checked")||{}).value;
+    document.getElementById(c.dataset.toggle).classList.toggle("on",v===(c.dataset.on||"Є"));
+  });
+}
+form.addEventListener("input",()=>{saveDraft();progress();});
+form.addEventListener("change",()=>{toggles();saveDraft();progress();});
+
+document.getElementById("copyBtn").addEventListener("click",async()=>{
+  const txt=asText();
+  try{await navigator.clipboard.writeText(txt);toast("Скопійовано — вставте в Telegram");}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");toast("Скопійовано — вставте в Telegram");}catch(_){toast("Не вдалося скопіювати");}
+    ta.remove();
+  }
+});
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  let first=null;
+  form.querySelectorAll(".field[data-req]").forEach(f=>{
+    const ok=isFilled(f);f.classList.toggle("bad",!ok);if(!ok&&!first)first=f;
+  });
+  if(first){first.scrollIntoView({behavior:"smooth",block:"center"});toast("Заповніть питання з ★");return;}
+  if(!ENDPOINT){toast("Форма ще не підключена — скопіюйте відповіді");return;}
+  const btn=document.getElementById("submitBtn");btn.disabled=true;btn.textContent="Надсилаю…";
+  const payload={client:clientTag,submittedAt:new Date().toISOString(),answers:collect()};
+  try{
+    // text/plain — щоб не було CORS-preflight до Apps Script
+    await fetch(ENDPOINT,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(payload)});
+    try{localStorage.removeItem(DRAFT_KEY);}catch(_){}
+    form.style.display="none";document.querySelector(".progress").style.display="none";
+    document.getElementById("done").style.display="block";window.scrollTo({top:0,behavior:"smooth"});
+  }catch(err){
+    btn.disabled=false;btn.textContent="Надіслати бриф";
+    toast("Помилка мережі — спробуйте ще раз або скопіюйте відповіді");
+  }
+});
+
+form.querySelectorAll(".field").forEach(f=>f.addEventListener("input",()=>f.classList.remove("bad")));
+loadDraft();toggles();progress();
+</script>
+</body>
+</html>
