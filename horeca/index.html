@@ -61,6 +61,40 @@ footer{text-align:center;font-size:12px;color:var(--soft);padding:22px}
 .sticky .btn{flex:1;min-height:46px;font-size:14px;padding:0 10px}
 @media(min-width:720px){.sticky{display:none}}
 body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
+
+/* mobile tuning */
+.hero{min-height:auto;padding:56px 0 40px}
+.hero .lead{margin:16px auto 22px}
+.hero-stats{text-align:left;margin-top:6px}
+.src{font-size:12px;color:var(--soft);margin:10px 0 18px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.jump .pill{font-size:13px;padding:.45em 1.1em}
+.case{scroll-margin-top:12px}
+.hint{display:none;font-size:12px;color:var(--soft);margin-top:6px}
+@media(max-width:719px){
+  .wrap{padding:0 18px}
+  section{padding:40px 0}
+  h1{font-size:40px}
+  .hero-stats{gap:10px}
+  .hero-stats .stat{padding:12px 14px;border-radius:18px}
+  .hero-stats .stat b{font-size:26px}
+  .hero-stats .stat span{font-size:11px}
+  .hero-stats .stat small{font-size:12px;line-height:1.35}
+  .case{padding:34px 0}
+  .case h3{font-size:24px}
+  .g3{gap:0;border:1.5px solid var(--ink);border-radius:20px;overflow:hidden;background:rgba(255,250,251,.8)}
+  .g3 .stat{border:0;border-radius:0;border-top:1px solid #EBD6D8;padding:12px 16px;display:grid;grid-template-columns:96px 1fr;column-gap:12px;align-items:center;background:none}
+  .g3 .stat:first-child{border-top:0}
+  .g3 .stat b{grid-row:1 / span 2;font-size:26px}
+  .g3 .stat span{margin-top:0;font-size:12px;line-height:1.3}
+  .g3 .stat small{font-size:13px}
+  .proof .scroll img{width:860px;max-width:none;min-width:0}
+  .hint{display:block}
+  .venues span{font-size:12px}
+  .how{gap:18px}
+  .final h2{font-size:28px}
+  .final .btns{flex-direction:column;align-items:stretch}
+}
 </style>
 </head>
 <body>
@@ -68,27 +102,19 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
 <section class="hero">
   <div class="blob tl"></div><div class="blob br"></div>
   <div class="wrap z">
-    <div class="pill" style="margin-bottom:22px">Daniil Sychov · Warsaw</div>
+    <div class="pill" style="margin-bottom:18px">Daniil Sychov · Warsaw</div>
     <h1>Meta Ads<br>for HoReCa</h1>
-    <p class="lead">Real cases from restaurants, cafés, delivery and hotels: how many table bookings, Direct requests and delivery orders the ads brought, and what each one cost.</p>
-    <div class="btns">
-      <a class="btn main" href="#cases">See the cases</a>
-      <a class="btn" href="https://t.me/ssychov">Telegram</a>
+    <p class="lead">Real cases from restaurants, cafés, delivery and hotels: how many bookings, Direct requests and orders the ads brought, and what each one cost.</p>
+    <div class="grid g4 hero-stats">
+      <div class="stat"><b>4,000+</b><span>Table bookings</span><small>avg. $6.8 per booking</small></div>
+      <div class="stat"><b>4,100+</b><span>Direct requests</span><small>holidays, banquets, events</small></div>
+      <div class="stat"><b>6,500+</b><span>Delivery orders</span><small>sushi and pizza</small></div>
+      <div class="stat"><b>30+</b><span>HoReCa ad accounts</span><small>restaurants, cafés, hotels</small></div>
     </div>
-  </div>
-</section>
-
-<section style="padding-top:20px">
-  <div class="wrap">
-    <div class="kicker">Results in numbers</div>
-    <h2>What my campaigns brought to HoReCa clients</h2>
-    <div class="grid g4" style="margin-top:26px">
-      <div class="stat"><b>4,000+</b><span>Table bookings</span><small>5 restaurant brands, avg. $6.8 per booking</small></div>
-      <div class="stat"><b>4,100+</b><span>Direct requests</span><small>holidays, banquets and events</small></div>
-      <div class="stat"><b>6,500+</b><span>Delivery orders</span><small>site and app, sushi and pizza</small></div>
-      <div class="stat"><b>30+</b><span>HoReCa ad accounts</span><small>restaurants, cafés, delivery, hotel</small></div>
+    <p class="src">Source: Meta Ads Manager, 2022-2026</p>
+    <div class="jump">
+      <a class="pill" href="#c1">Bookings</a><a class="pill" href="#c3">Direct</a><a class="pill" href="#c4">Delivery</a><a class="pill" href="#c6">Hotel + events</a>
     </div>
-    <p class="note">Source: Meta Ads Manager, campaign totals for the full run of each campaign (2022-2026).</p>
   </div>
 </section>
 
@@ -96,7 +122,7 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
   <div class="blob tr" style="top:200px"></div>
   <div class="wrap z">
 
-    <div class="case">
+    <div class="case" id="c1">
       <div class="kicker">Case 01 · Restaurant, Odesa · bookings</div>
       <h3>Tatar Bunar: 1,339 online bookings at $2.83 each</h3>
       <div class="meta"><span class="pill">20 May 2025 - 28 Nov 2026</span><a class="pill" href="https://instagram.com/tatar.bunar.odesa">@tatar.bunar.odesa</a></div>
@@ -105,10 +131,10 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
         <div class="stat"><b>598</b><span>Direct chats · holidays</span><small>$2.74 per chat</small></div>
         <div class="stat"><b>261K</b><span>People reached</span><small>by the bookings campaign</small></div>
       </div>
-      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><img src="img/tatar-bunar.jpg" alt="Ads Manager: Tatar Bunar campaigns" loading="lazy"></div></div>
+      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><a href="img/tatar-bunar.jpg"><img src="img/tatar-bunar.jpg" alt="Ads Manager: Tatar Bunar campaigns" loading="lazy"></a></div><div class="hint">Swipe to see the whole table · tap to open</div></div>
     </div>
 
-    <div class="case">
+    <div class="case" id="c2">
       <div class="kicker">Case 02 · Restaurant, Odesa · bookings + Direct</div>
       <h3>Porto Franco: 444 bookings and 574 Direct requests in a year</h3>
       <div class="meta"><span class="pill">11 Dec 2025 - 3 Dec 2026</span><a class="pill" href="https://instagram.com/porto.franco.odesa">@porto.franco.odesa</a></div>
@@ -117,10 +143,10 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
         <div class="stat"><b>574</b><span>Direct chats · holidays</span><small>$2.58 per chat</small></div>
         <div class="stat"><b>118K</b><span>People reached</span><small>by the bookings campaign</small></div>
       </div>
-      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><img src="img/porto-franco.jpg" alt="Ads Manager: Porto Franco campaigns" loading="lazy"></div></div>
+      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><a href="img/porto-franco.jpg"><img src="img/porto-franco.jpg" alt="Ads Manager: Porto Franco campaigns" loading="lazy"></a></div><div class="hint">Swipe to see the whole table · tap to open</div></div>
     </div>
 
-    <div class="case">
+    <div class="case" id="c3">
       <div class="kicker">Case 03 · Restaurants, Kyiv + Lviv · bookings + Direct</div>
       <h3>Selam: 1,291 bookings and 2,710 Direct chats in two cities</h3>
       <div class="meta"><span class="pill">Feb 2025 - Dec 2026</span><a class="pill" href="https://instagram.com/selyam.ukraine">@selyam.ukraine</a><a class="pill" href="https://instagram.com/selyam.lviv">@selyam.lviv</a></div>
@@ -132,7 +158,7 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
       <p class="note">A separate bookings campaign for each city, plus Direct campaigns that collect requests for holidays and group tables.</p>
     </div>
 
-    <div class="case">
+    <div class="case" id="c4">
       <div class="kicker">Case 04 · Sushi delivery, Kyiv · orders</div>
       <h3>Sushi Poshta: 6,020 orders with ROAS 7.9</h3>
       <div class="meta"><span class="pill">8 Oct 2024 - 3 Dec 2026</span><a class="pill" href="https://instagram.com/sushiposhta">@sushiposhta</a></div>
@@ -141,18 +167,18 @@ body{padding-bottom:80px}@media(min-width:720px){body{padding-bottom:0}}
         <div class="stat"><b>×7.9</b><span>ROAS</span><small>7.9 ₴ revenue for every 1 ₴ of ads</small></div>
         <div class="stat"><b>2,995</b><span>Orders on the website</span><small>155 ₴ per order</small></div>
       </div>
-      <div class="proof"><div class="kicker">Proof · Ads Manager (website purchases)</div><div class="scroll"><img src="img/sushi-poshta.jpg" alt="Ads Manager: Sushi Poshta campaigns" loading="lazy"></div></div>
+      <div class="proof"><div class="kicker">Proof · Ads Manager (website purchases)</div><div class="scroll"><a href="img/sushi-poshta.jpg"><img src="img/sushi-poshta.jpg" alt="Ads Manager: Sushi Poshta campaigns" loading="lazy"></a></div><div class="hint">Swipe to see the whole table · tap to open</div></div>
     </div>
 
-    <div class="case">
+    <div class="case" id="c5">
       <div class="kicker">Case 05 · Pizza delivery · orders</div>
       <h3>TC Pizza: 536 delivery orders at $3.92 per order</h3>
       <div class="meta"><span class="pill">1 Dec 2025 - 31 Aug 2026</span><a class="pill" href="https://instagram.com/t.c.pizza">@t.c.pizza</a></div>
-      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><img src="img/tc-pizza.jpg" alt="Ads Manager: TC Pizza campaign" loading="lazy"></div></div>
+      <div class="proof"><div class="kicker">Proof · Ads Manager</div><div class="scroll"><a href="img/tc-pizza.jpg"><img src="img/tc-pizza.jpg" alt="Ads Manager: TC Pizza campaign" loading="lazy"></a></div><div class="hint">Swipe to see the whole table · tap to open</div></div>
       <p class="note">Best video ad set: 119 orders at $2.91 each · 735K impressions · 7,114 link clicks.</p>
     </div>
 
-    <div class="case">
+    <div class="case" id="c6">
       <div class="kicker">Case 06 · Hotel + events venue · Direct requests</div>
       <h3>Shelest: 3,986 Direct requests for rooms and events</h3>
       <div class="meta"><span class="pill">Dec 2023 - Dec 2026</span><a class="pill" href="https://instagram.com/shelest.hotel">@shelest.hotel</a></div>
