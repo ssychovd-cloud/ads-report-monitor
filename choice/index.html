@@ -13,7 +13,7 @@
 :root{--bg:#FFFAFB;--tint:#F9E4E6;--ink:#343434;--soft:#5A5A5A;--red:#E0313B;--rs:#F07C80}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'Montserrat','Open Sans',Arial,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
-body{overflow-x:hidden}
+html,body{overflow-x:hidden;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:980px;margin:0 auto;padding:0 22px;position:relative}
 section{position:relative;padding:64px 0}
@@ -25,7 +25,7 @@ h2{font-size:clamp(26px,5vw,40px)}
 .z{position:relative;z-index:1}
 .pill{display:inline-block;border:1.5px solid var(--ink);border-radius:999px;padding:.4em 1.3em;font-size:14px;font-weight:600;text-decoration:none;background:rgba(255,250,251,.6)}
 .kicker{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--red);margin-bottom:10px}
-.hero{min-height:88vh;display:flex;align-items:center;text-align:center;overflow:hidden}
+.hero{min-height:88vh;display:flex;align-items:center;text-align:center}
 .hero p.lead{font-size:clamp(16px,2.6vw,20px);max-width:620px;margin:22px auto 28px;color:var(--soft)}
 .btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:800;font-size:15px;text-decoration:none;border:1.5px solid var(--ink)}
@@ -186,7 +186,7 @@ body{padding-bottom:0}@media(min-width:720px){body{padding-bottom:0}}
   </div>
 </section>
 
-<section id="cases" style="padding-top:30px;overflow:hidden">
+<section id="cases" style="padding-top:30px">
   <div class="blob tr" style="top:200px"></div>
   <div class="wrap z">
     <div class="kicker">Кейси</div>
